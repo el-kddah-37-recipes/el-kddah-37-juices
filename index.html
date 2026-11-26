@@ -21,48 +21,86 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: Arial, Helvetica, sans-serif;
       background-color: var(--bg);
       color: var(--ink);
       line-height: 1.6;
-      padding: 24px 16px 56px;
+      padding: 20px 16px 64px;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
     }
 
     .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      background: var(--surface);
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 18px;
+      padding: 12px 16px;
       margin-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(18, 33, 56, 0.05);
     }
 
     .brand {
       font-weight: 700;
-      font-size: 16px;
+      font-size: 15px;
       color: var(--ink);
     }
 
-    .back-btn {
-      display: inline-block;
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link {
       text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      transform: translateY(-1px);
       background: var(--accent-soft);
       color: var(--accent);
+    }
+
+    .back-btn {
+      text-decoration: none;
+      background: var(--accent);
+      color: #ffffff;
       font-weight: 700;
-      font-size: 14px;
-      padding: 9px 14px;
+      font-size: 13px;
+      padding: 8px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(29, 122, 70, 0.25);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
     }
 
     .hero {
@@ -71,7 +109,8 @@
       border-radius: 18px;
       padding: 28px 22px;
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 20px;
+      animation: fadeUp 0.45s ease both;
     }
 
     .badge {
@@ -87,7 +126,7 @@
     }
 
     h1 {
-      font-size: clamp(26px, 4vw, 38px);
+      font-size: clamp(25px, 4vw, 36px);
       line-height: 1.2;
       margin-bottom: 10px;
     }
@@ -97,6 +136,34 @@
       margin: 0 auto;
       color: var(--muted);
       font-size: 15px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      transform: translateY(-1px);
     }
 
     .grid {
@@ -109,11 +176,58 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      animation: fadeUp 0.45s ease both;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(18, 33, 56, 0.08);
+      border-color: rgba(29, 122, 70, 0.4);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .img-box {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      background: linear-gradient(135deg, #e8f5ee, #f4efe6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .img-placeholder {
+      text-align: center;
+      padding: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      flex: 1;
     }
 
     .card-tag {
@@ -126,7 +240,7 @@
     }
 
     .card h2 {
-      font-size: 20px;
+      font-size: 19px;
       margin-bottom: 8px;
     }
 
@@ -158,14 +272,16 @@
       color: #ffffff;
       border: none;
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
     .open-btn:hover {
       opacity: 0.92;
+      transform: translateY(-1px);
     }
 
     .detail-panel {
@@ -175,6 +291,7 @@
       border: 2px solid var(--accent);
       border-radius: 18px;
       padding: 24px 20px;
+      animation: fadeUp 0.3s ease both;
     }
 
     .detail-panel.active {
@@ -187,7 +304,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
@@ -242,94 +359,148 @@
       font-size: 13px;
       color: var(--muted);
     }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="topbar">
       <div class="brand">Healthy Protein Recipes – Fresh Juices</div>
-      <a class="back-btn" href="https://el-kddah-37-recipes.github.io/el-kddah-37-recipes/">Back to Meal Recipes</a>
+      <div class="nav-group">
+        <a class="nav-link" href="#juicesGrid">All Juices</a>
+        <a class="back-btn" href="https://el-kddah-37-recipes.github.io/el-kddah-37-recipes/">Meal Recipes</a>
+      </div>
     </div>
 
     <header class="hero">
       <span class="badge">FREE JUICE GUIDE</span>
       <h1>Fresh &amp; Energizing Juice Recipes</h1>
       <p>
-        Explore simple, refreshing juice blends with exact ingredients, step-by-step preparation, and clear nutritional notes.
+        Browse refreshing juice recipes, filter by style, and open full ingredient and preparation details with one click.
       </p>
     </header>
 
-    <section class="grid">
-      <article class="card">
+    <div class="filter-bar" role="group" aria-label="Filter juices">
+      <button class="filter-btn active" type="button" onclick="filterJuices('all', this)">All Juices</button>
+      <button class="filter-btn" type="button" onclick="filterJuices('green', this)">Green &amp; Refreshing</button>
+      <button class="filter-btn" type="button" onclick="filterJuices('citrus', this)">Citrus &amp; Tropical</button>
+      <button class="filter-btn" type="button" onclick="filterJuices('berry', this)">Pre-Workout</button>
+    </div>
+
+    <section id="juicesGrid" class="grid">
+      <article class="card" data-category="green">
         <div>
-          <div class="card-tag">Green &amp; Refreshing</div>
-          <h2>Green Apple Cucumber Refresher</h2>
-          <p class="summary">
-            Crisp green apple, hydrating cucumber, fresh mint, and a splash of lemon for a clean daytime boost.
-          </p>
-          <div class="meta">
-            <span>~110 kcal</span>
-            <span>5 mins</span>
-            <span>1 serving</span>
+          <div class="img-box">
+            <!-- Replace src with your image path, e.g. images/apple-cucumber.jpg -->
+            <img src="" alt="Green Apple Cucumber Refresher" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="img-placeholder">Add image: images/apple-cucumber.jpg</div>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-tag">Green &amp; Refreshing</div>
+              <h2>Green Apple Cucumber Refresher</h2>
+              <p class="summary">
+                Crisp green apple, hydrating cucumber, fresh mint, and a splash of lemon for a clean daytime boost.
+              </p>
+              <div class="meta">
+                <span>~110 kcal</span>
+                <span>5 mins</span>
+                <span>1 serving</span>
+              </div>
+            </div>
+            <button class="open-btn" type="button" onclick="openJuice('apple-cucumber')">
+              View Full Juice Details
+            </button>
           </div>
         </div>
-        <button class="open-btn" type="button" onclick="openJuice('apple-cucumber')">
-          View Full Juice Details
-        </button>
       </article>
 
-      <article class="card">
+      <article class="card" data-category="citrus">
         <div>
-          <div class="card-tag">Citrus &amp; Warmth</div>
-          <h2>Orange Carrot Ginger Glow</h2>
-          <p class="summary">
-            Sweet carrots and fresh orange juice balanced with zesty ginger root for a bright morning glass.
-          </p>
-          <div class="meta">
-            <span>~135 kcal</span>
-            <span>6 mins</span>
-            <span>1 serving</span>
+          <div class="img-box">
+            <img src="" alt="Orange Carrot Ginger Glow" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="img-placeholder">Add image: images/orange-carrot.jpg</div>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-tag">Citrus &amp; Warmth</div>
+              <h2>Orange Carrot Ginger Glow</h2>
+              <p class="summary">
+                Sweet carrots and fresh orange juice balanced with zesty ginger root for a bright morning glass.
+              </p>
+              <div class="meta">
+                <span>~135 kcal</span>
+                <span>6 mins</span>
+                <span>1 serving</span>
+              </div>
+            </div>
+            <button class="open-btn" type="button" onclick="openJuice('orange-carrot')">
+              View Full Juice Details
+            </button>
           </div>
         </div>
-        <button class="open-btn" type="button" onclick="openJuice('orange-carrot')">
-          View Full Juice Details
-        </button>
       </article>
 
-      <article class="card">
+      <article class="card" data-category="berry">
         <div>
-          <div class="card-tag">Pre-Workout Boost</div>
-          <h2>Beet Berry Vitality Juice</h2>
-          <p class="summary">
-            Earthy beetroot paired with juicy berries and lime juice for rich color and steady energy.
-          </p>
-          <div class="meta">
-            <span>~125 kcal</span>
-            <span>7 mins</span>
-            <span>1 serving</span>
+          <div class="img-box">
+            <img src="" alt="Beet Berry Vitality Juice" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="img-placeholder">Add image: images/beet-berry.jpg</div>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-tag">Pre-Workout Boost</div>
+              <h2>Beet Berry Vitality Juice</h2>
+              <p class="summary">
+                Earthy beetroot paired with juicy berries and lime juice for rich color and steady energy.
+              </p>
+              <div class="meta">
+                <span>~125 kcal</span>
+                <span>7 mins</span>
+                <span>1 serving</span>
+              </div>
+            </div>
+            <button class="open-btn" type="button" onclick="openJuice('beet-berry')">
+              View Full Juice Details
+            </button>
           </div>
         </div>
-        <button class="open-btn" type="button" onclick="openJuice('beet-berry')">
-          View Full Juice Details
-        </button>
       </article>
 
-      <article class="card">
+      <article class="card" data-category="citrus">
         <div>
-          <div class="card-tag">Tropical &amp; Light</div>
-          <h2>Pineapple Mint Hydration Blend</h2>
-          <p class="summary">
-            Sweet pineapple chunks, cooling spearmint, and fresh lime for a light, tropical refreshment.
-          </p>
-          <div class="meta">
-            <span>~120 kcal</span>
-            <span>5 mins</span>
-            <span>1 serving</span>
+          <div class="img-box">
+            <img src="" alt="Pineapple Mint Hydration Blend" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="img-placeholder">Add image: images/pineapple-mint.jpg</div>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-tag">Tropical &amp; Light</div>
+              <h2>Pineapple Mint Hydration Blend</h2>
+              <p class="summary">
+                Sweet pineapple chunks, cooling spearmint, and fresh lime for a light, tropical refreshment.
+              </p>
+              <div class="meta">
+                <span>~120 kcal</span>
+                <span>5 mins</span>
+                <span>1 serving</span>
+              </div>
+            </div>
+            <button class="open-btn" type="button" onclick="openJuice('pineapple-mint')">
+              View Full Juice Details
+            </button>
           </div>
         </div>
-        <button class="open-btn" type="button" onclick="openJuice('pineapple-mint')">
-          View Full Juice Details
-        </button>
       </article>
     </section>
 
@@ -435,6 +606,20 @@
         nutrition: "Approx. 120 kcal • ~29g carbs • ~1.3g protein • ~0.3g fat (1 serving)"
       }
     };
+
+    function filterJuices(category, btn) {
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      document.querySelectorAll("#juicesGrid .card").forEach((card) => {
+        const cardCat = card.getAttribute("data-category");
+        if (category === "all" || cardCat === category) {
+          card.classList.remove("hidden");
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+    }
 
     function openJuice(key) {
       const item = juices[key];
