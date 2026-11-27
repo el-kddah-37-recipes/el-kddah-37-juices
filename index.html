@@ -11,6 +11,7 @@
       --ink: #122138;
       --muted: #526071;
       --accent: #1d7a46;
+      --accent-dark: #155c34;
       --accent-soft: #e8f5ee;
       --border: #e5dfd5;
     }
@@ -47,7 +48,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -107,12 +108,12 @@
       font-size: 13px;
       padding: 8px 14px;
       border-radius: 999px;
-      transition: transform 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
     .back-btn:hover {
       transform: translateY(-1px);
-      opacity: 0.92;
+      background: var(--accent-dark);
     }
 
     .hero {
@@ -150,27 +151,10 @@
       font-size: 15px;
     }
 
-    .ad-box {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin: 22px 0;
+    .ad-slot {
+      margin: 18px 0;
       text-align: center;
-      min-height: 70px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-    }
-
-    .ad-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-bottom: 6px;
+      overflow: hidden;
     }
 
     .filter-bar {
@@ -229,19 +213,35 @@
       display: none;
     }
 
-    .img-box {
-      position: relative;
+    .art-box {
       width: 100%;
-      height: 190px;
-      background: linear-gradient(135deg, #e8f5ee, #f4efe6);
-      overflow: hidden;
+      height: 185px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       border-bottom: 1px solid var(--border);
+      overflow: hidden;
     }
 
-    .img-box img {
+    .art-green {
+      background: linear-gradient(135deg, #dcf5e6 0%, #f1f9e8 100%);
+    }
+
+    .art-orange {
+      background: linear-gradient(135deg, #ffedd5 0%, #fef3c7 100%);
+    }
+
+    .art-berry {
+      background: linear-gradient(135deg, #fce7f3 0%, #ede9fe 100%);
+    }
+
+    .art-tropical {
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+    }
+
+    .art-box svg {
       width: 100%;
       height: 100%;
-      object-fit: cover;
       display: block;
     }
 
@@ -300,11 +300,11 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s ease;
+      transition: transform 0.15s ease, background-color 0.2s ease;
     }
 
     .open-btn:hover {
-      opacity: 0.92;
+      background: var(--accent-dark);
       transform: translateY(-1px);
     }
 
@@ -384,6 +384,12 @@
       color: var(--muted);
     }
 
+    .footer a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
     @keyframes fadeUp {
       from {
         opacity: 0;
@@ -422,11 +428,8 @@
       </p>
     </header>
 
-    <!-- ADSTERRA AD SLOT 1 (Top Banner / Native) -->
-    <div class="ad-box" aria-label="Sponsored content">
-      <div class="ad-label">Sponsored</div>
-      <!-- Paste Adsterra top ad script/code here -->
-    </div>
+    <!-- ADSTERRA AD SLOT 1: Paste your top banner/native ad code right below -->
+    <div class="ad-slot" id="ad-top"></div>
 
     <div class="filter-bar" role="group" aria-label="Filter juices">
       <button class="filter-btn active" type="button" onclick="filterJuices('all', this)">All Juices</button>
@@ -438,8 +441,19 @@
     <section id="juicesGrid" class="grid">
       <article class="card" data-category="green">
         <div>
-          <div class="img-box">
-            <img src="images/apple-cucumber.jpg" alt="Green Apple Cucumber Refresher" />
+          <div class="art-box art-green">
+            <svg viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Green Apple Cucumber Refresher">
+              <circle cx="265" cy="52" r="34" fill="#fde047" />
+              <circle cx="265" cy="52" r="27" fill="#fef08a" />
+              <circle cx="105" cy="132" r="34" fill="#4ade80" />
+              <circle cx="105" cy="132" r="24" fill="#bbf7d0" />
+              <path d="M148 44H212L204 152C203 161 196 168 187 168H173C164 168 157 161 156 152L148 44Z" fill="#ffffff" fill-opacity="0.7" stroke="#122138" stroke-width="3" />
+              <path d="M153 74H207L202 150C201 157 195 162 188 162H172C165 162 159 157 158 150L153 74Z" fill="#22c55e" />
+              <rect x="192" y="24" width="7" height="125" rx="3.5" transform="rotate(12 192 24)" fill="#122138" />
+              <path d="M168 38C184 22 204 26 208 42C190 48 174 44 168 38Z" fill="#15803d" />
+              <circle cx="172" cy="108" r="5" fill="#bbf7d0" fill-opacity="0.7" />
+              <circle cx="188" cy="130" r="4" fill="#bbf7d0" fill-opacity="0.7" />
+            </svg>
           </div>
           <div class="card-body">
             <div>
@@ -463,237 +477,17 @@
 
       <article class="card" data-category="citrus">
         <div>
-          <div class="img-box">
-            <img src="images/orange-carrot.jpg" alt="Orange Carrot Ginger Glow" />
+          <div class="art-box art-orange">
+            <svg viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Orange Carrot Ginger Glow">
+              <circle cx="255" cy="60" r="36" fill="#fb923c" />
+              <circle cx="255" cy="60" r="28" fill="#fed7aa" />
+              <path d="M76 146L128 112L136 126L84 158Z" fill="#ea580c" />
+              <path d="M148 44H212L204 152C203 161 196 168 187 168H173C164 168 157 161 156 152L148 44Z" fill="#ffffff" fill-opacity="0.75" stroke="#122138" stroke-width="3" />
+              <path d="M153 72H207L202 150C201 157 195 162 188 162H172C165 162 159 157 158 150L153 72Z" fill="#f97316" />
+              <rect x="190" y="22" width="7" height="126" rx="3.5" transform="rotate(10 190 22)" fill="#122138" />
+              <circle cx="173" cy="105" r="5" fill="#ffedd5" fill-opacity="0.7" />
+              <circle cx="188" cy="128" r="4" fill="#ffedd5" fill-opacity="0.7" />
+            </svg>
           </div>
           <div class="card-body">
             <div>
-              <div class="card-tag">Citrus &amp; Warmth</div>
-              <h2>Orange Carrot Ginger Glow</h2>
-              <p class="summary">
-                Sweet carrots and fresh orange juice balanced with zesty ginger root for a bright morning glass.
-              </p>
-              <div class="meta">
-                <span>~135 kcal</span>
-                <span>6 mins</span>
-                <span>1 serving</span>
-              </div>
-            </div>
-            <button class="open-btn" type="button" onclick="openJuice('orange-carrot')">
-              View Full Juice Details
-            </button>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" data-category="berry">
-        <div>
-          <div class="img-box">
-            <img src="images/beet-berry.jpg" alt="Beet Berry Vitality Juice" />
-          </div>
-          <div class="card-body">
-            <div>
-              <div class="card-tag">Pre-Workout Boost</div>
-              <h2>Beet Berry Vitality Juice</h2>
-              <p class="summary">
-                Earthy beetroot paired with juicy berries and lime juice for rich color and steady energy.
-              </p>
-              <div class="meta">
-                <span>~125 kcal</span>
-                <span>7 mins</span>
-                <span>1 serving</span>
-              </div>
-            </div>
-            <button class="open-btn" type="button" onclick="openJuice('beet-berry')">
-              View Full Juice Details
-            </button>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" data-category="citrus">
-        <div>
-          <div class="img-box">
-            <img src="images/pineapple-mint.jpg" alt="Pineapple Mint Hydration Blend" />
-          </div>
-          <div class="card-body">
-            <div>
-              <div class="card-tag">Tropical &amp; Light</div>
-              <h2>Pineapple Mint Hydration Blend</h2>
-              <p class="summary">
-                Sweet pineapple chunks, cooling spearmint, and fresh lime for a light, tropical refreshment.
-              </p>
-              <div class="meta">
-                <span>~120 kcal</span>
-                <span>5 mins</span>
-                <span>1 serving</span>
-              </div>
-            </div>
-            <button class="open-btn" type="button" onclick="openJuice('pineapple-mint')">
-              View Full Juice Details
-            </button>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section id="juiceDetail" class="detail-panel" aria-live="polite">
-      <div class="detail-header">
-        <div>
-          <div id="detailTag" class="card-tag"></div>
-          <h2 id="detailTitle"></h2>
-        </div>
-        <button class="close-btn" type="button" onclick="closeJuice()">Close Details</button>
-      </div>
-      <p id="detailIntro" class="summary"></p>
-      <div class="detail-cols">
-        <div class="detail-box">
-          <h3>Ingredients</h3>
-          <ul id="detailIngredients"></ul>
-        </div>
-        <div class="detail-box">
-          <h3>Step-by-Step Preparation</h3>
-          <ol id="detailSteps"></ol>
-        </div>
-      </div>
-      <div id="detailNutrition" class="nutrition-bar"></div>
-    </section>
-
-    <!-- ADSTERRA AD SLOT 2 (Below Recipes / Native or Banner) -->
-    <div class="ad-box" aria-label="Sponsored content">
-      <div class="ad-label">Sponsored</div>
-      <!-- Paste Adsterra bottom ad script/code here -->
-    </div>
-
-    <footer class="footer">
-      Healthy Protein Recipes •
-      <a href="https://el-kddah-37-recipes.github.io/el-kddah-37-recipes/">Meal Recipes Page</a>
-    </footer>
-  </div>
-
-  <script>
-    const juices = {
-      "apple-cucumber": {
-        tag: "Green & Refreshing",
-        title: "Green Apple Cucumber Refresher",
-        intro: "Light, crisp, and hydrating with a fresh citrus finish.",
-        ingredients: [
-          "1 medium green apple, cored and chopped",
-          "1/2 medium cucumber, sliced",
-          "6–8 fresh mint leaves",
-          "1 tablespoon fresh lemon juice",
-          "1/3 cup cold water or ice (if blending and straining)"
-        ],
-        steps: [
-          "Wash all produce thoroughly and cut pieces to fit your juicer or blender.",
-          "Feed green apple, cucumber, and mint leaves through your juicer (or blend with cold water and strain through a fine mesh sieve).",
-          "Stir in fresh lemon juice and serve immediately over ice."
-        ],
-        nutrition: "Approx. 110 kcal • ~27g carbs • ~1.2g protein • ~0.4g fat (1 serving)"
-      },
-      "orange-carrot": {
-        tag: "Citrus & Warmth",
-        title: "Orange Carrot Ginger Glow",
-        intro: "Vibrant citrus sweetness balanced by a gentle ginger kick.",
-        ingredients: [
-          "2 medium carrots, scrubbed and chopped",
-          "2 medium oranges, peeled and segmented",
-          "1 teaspoon fresh ginger, grated or finely chopped",
-          "1/4 cup cold water (if blending and straining)"
-        ],
-        steps: [
-          "Prep carrot chunks, orange segments, and fresh ginger.",
-          "Juice the carrots, oranges, and ginger together (or blend with cold water and strain).",
-          "Mix well and pour into a chilled glass to serve."
-        ],
-        nutrition: "Approx. 135 kcal • ~32g carbs • ~2.2g protein • ~0.5g fat (1 serving)"
-      },
-      "beet-berry": {
-        tag: "Pre-Workout Boost",
-        title: "Beet Berry Vitality Juice",
-        intro: "Bold berry-citrus flavor with smooth beetroot notes.",
-        ingredients: [
-          "1/2 small raw beet, peeled and chopped",
-          "1/2 cup mixed berries (strawberries or blueberries)",
-          "1/2 medium green apple, chopped",
-          "1 tablespoon fresh lime juice",
-          "1/3 cup cold water (if blending and straining)"
-        ],
-        steps: [
-          "Chop the beet, apple, and rinse the berries.",
-          "Process beet, apple, and berries through your juicer (or blend with cold water and strain).",
-          "Add fresh lime juice, stir, and enjoy fresh."
-        ],
-        nutrition: "Approx. 125 kcal • ~30g carbs • ~2g protein • ~0.4g fat (1 serving)"
-      },
-      "pineapple-mint": {
-        tag: "Tropical & Light",
-        title: "Pineapple Mint Hydration Blend",
-        intro: "Bright tropical sweetness cooled with fresh spearmint.",
-        ingredients: [
-          "3/4 cup fresh pineapple chunks",
-          "1/2 cucumber, sliced",
-          "6–8 fresh mint leaves",
-          "1 teaspoon fresh lime juice",
-          "1/3 cup cold water or ice"
-        ],
-        steps: [
-          "Cut pineapple and cucumber into easy-to-process pieces.",
-          "Juice or blend with mint leaves and cold water, straining if you prefer a smoother texture.",
-          "Finish with lime juice and serve chilled."
-        ],
-        nutrition: "Approx. 120 kcal • ~29g carbs • ~1.3g protein • ~0.3g fat (1 serving)"
-      }
-    };
-
-    function filterJuices(category, btn) {
-      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-
-      document.querySelectorAll("#juicesGrid .card").forEach((card) => {
-        const cardCat = card.getAttribute("data-category");
-        if (category === "all" || cardCat === category) {
-          card.classList.remove("hidden");
-        } else {
-          card.classList.add("hidden");
-        }
-      });
-    }
-
-    function openJuice(key) {
-      const item = juices[key];
-      if (!item) return;
-
-      document.getElementById("detailTag").textContent = item.tag;
-      document.getElementById("detailTitle").textContent = item.title;
-      document.getElementById("detailIntro").textContent = item.intro;
-
-      const ingList = document.getElementById("detailIngredients");
-      ingList.innerHTML = "";
-      item.ingredients.forEach((ing) => {
-        const li = document.createElement("li");
-        li.textContent = ing;
-        ingList.appendChild(li);
-      });
-
-      const stepList = document.getElementById("detailSteps");
-      stepList.innerHTML = "";
-      item.steps.forEach((step) => {
-        const li = document.createElement("li");
-        li.textContent = step;
-        stepList.appendChild(li);
-      });
-
-      document.getElementById("detailNutrition").textContent = item.nutrition;
-
-      const panel = document.getElementById("juiceDetail");
-      panel.classList.add("active");
-      panel.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function closeJuice() {
-      document.getElementById("juiceDetail").classList.remove("active");
-    }
-  </script>
-</body>
-</html>
