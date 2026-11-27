@@ -56,6 +56,18 @@
       box-shadow: 0 6px 20px rgba(18, 33, 56, 0.05);
     }
 
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
     .brand {
       font-weight: 700;
       font-size: 15px;
@@ -138,6 +150,29 @@
       font-size: 15px;
     }
 
+    .ad-box {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 22px 0;
+      text-align: center;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .ad-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -197,11 +232,8 @@
     .img-box {
       position: relative;
       width: 100%;
-      height: 180px;
+      height: 190px;
       background: linear-gradient(135deg, #e8f5ee, #f4efe6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
       overflow: hidden;
       border-bottom: 1px solid var(--border);
     }
@@ -211,14 +243,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-    }
-
-    .img-placeholder {
-      text-align: center;
-      padding: 12px;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
     }
 
     .card-body {
@@ -375,7 +399,15 @@
 <body>
   <div class="container">
     <div class="topbar">
-      <div class="brand">Healthy Protein Recipes – Fresh Juices</div>
+      <div class="brand-wrap">
+        <svg class="brand-logo" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Healthy Protein Recipes Logo">
+          <circle cx="20" cy="20" r="19" fill="#e8f5ee" stroke="#1d7a46" stroke-width="2" />
+          <path d="M13 13H27L25 30C24.8 31.4 23.6 32.5 22.2 32.5H17.8C16.4 32.5 15.2 31.4 15 30L13 13Z" fill="#122138" />
+          <path d="M14.2 18.5H25.8L25 29.5H15L14.2 18.5Z" fill="#1d7a46" />
+          <path d="M21 9.5C25.5 9.5 28.5 12.2 28.5 16C24.5 16 21 13.5 21 9.5Z" fill="#289959" />
+        </svg>
+        <div class="brand">Healthy Protein Recipes – Fresh Juices</div>
+      </div>
       <div class="nav-group">
         <a class="nav-link" href="#juicesGrid">All Juices</a>
         <a class="back-btn" href="https://el-kddah-37-recipes.github.io/el-kddah-37-recipes/">Meal Recipes</a>
@@ -390,6 +422,12 @@
       </p>
     </header>
 
+    <!-- ADSTERRA AD SLOT 1 (Top Banner / Native) -->
+    <div class="ad-box" aria-label="Sponsored content">
+      <div class="ad-label">Sponsored</div>
+      <!-- Paste Adsterra top ad script/code here -->
+    </div>
+
     <div class="filter-bar" role="group" aria-label="Filter juices">
       <button class="filter-btn active" type="button" onclick="filterJuices('all', this)">All Juices</button>
       <button class="filter-btn" type="button" onclick="filterJuices('green', this)">Green &amp; Refreshing</button>
@@ -401,9 +439,7 @@
       <article class="card" data-category="green">
         <div>
           <div class="img-box">
-            <!-- Replace src with your image path, e.g. images/apple-cucumber.jpg -->
-            <img src="" alt="Green Apple Cucumber Refresher" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div class="img-placeholder">Add image: images/apple-cucumber.jpg</div>
+            <img src="images/apple-cucumber.jpg" alt="Green Apple Cucumber Refresher" />
           </div>
           <div class="card-body">
             <div>
@@ -428,8 +464,7 @@
       <article class="card" data-category="citrus">
         <div>
           <div class="img-box">
-            <img src="" alt="Orange Carrot Ginger Glow" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div class="img-placeholder">Add image: images/orange-carrot.jpg</div>
+            <img src="images/orange-carrot.jpg" alt="Orange Carrot Ginger Glow" />
           </div>
           <div class="card-body">
             <div>
@@ -454,8 +489,7 @@
       <article class="card" data-category="berry">
         <div>
           <div class="img-box">
-            <img src="" alt="Beet Berry Vitality Juice" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div class="img-placeholder">Add image: images/beet-berry.jpg</div>
+            <img src="images/beet-berry.jpg" alt="Beet Berry Vitality Juice" />
           </div>
           <div class="card-body">
             <div>
@@ -480,8 +514,7 @@
       <article class="card" data-category="citrus">
         <div>
           <div class="img-box">
-            <img src="" alt="Pineapple Mint Hydration Blend" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div class="img-placeholder">Add image: images/pineapple-mint.jpg</div>
+            <img src="images/pineapple-mint.jpg" alt="Pineapple Mint Hydration Blend" />
           </div>
           <div class="card-body">
             <div>
@@ -525,6 +558,12 @@
       </div>
       <div id="detailNutrition" class="nutrition-bar"></div>
     </section>
+
+    <!-- ADSTERRA AD SLOT 2 (Below Recipes / Native or Banner) -->
+    <div class="ad-box" aria-label="Sponsored content">
+      <div class="ad-label">Sponsored</div>
+      <!-- Paste Adsterra bottom ad script/code here -->
+    </div>
 
     <footer class="footer">
       Healthy Protein Recipes •
